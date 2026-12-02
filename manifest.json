@@ -1,0 +1,43 @@
+{
+  "app": "kassa",
+  "name": "Касса",
+  "version": "1.0.0",
+  "core": "0.12.0",
+  "description": "Приложение «Касса» для «Ядра»: экран с китом шаблона интерфейса, внутренний путь в адресной строке, открытие сделки.",
+  "ui": {
+    "entry": "index.html",
+    "menu": [
+      {
+        "title": "Касса",
+        "path": "/",
+        "icon": "wallet",
+        "group": "Деньги",
+        "order": 1,
+        "description": "Касса дня",
+        "mode": "fill"
+      }
+    ],
+    "kit": {
+      "version": 1,
+      "default": "full"
+    }
+  },
+  "needs": [
+    {
+      "id": "kassa__deals",
+      "core": "deal",
+      "need": "required",
+      "title": "Сделки кассы"
+    }
+  ],
+  "role": {
+    "kassa__deals": {
+      "read": "all",
+      "create": "none",
+      "update": "none",
+      "delete": "none",
+      "need": "required",
+      "why": "Открыть сделку из кассы"
+    }
+  }
+}
